@@ -6,10 +6,10 @@ function checkAdmin(req: NextRequest) {
   return pw === process.env.ADMIN_PASSWORD
 }
 
-function getServiceClient() {
+function getClient() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 }
 
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const date = searchParams.get('date')
 
-  const supabase = getServiceClient()
+  const supabase = getClient()
   let query = supabase
     .from('reservations')
     .select('*')
@@ -40,7 +40,7 @@ export async function DELETE(req: NextRequest) {
   const id = searchParams.get('id')
   if (!id) return NextResponse.json({ error: 'id が必要です' }, { status: 400 })
 
-  const supabase = getServiceClient()
+  const supabase = getClient()
   const { error } = await supabase.from('reservations').delete().eq('id', id)
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ success: true })
