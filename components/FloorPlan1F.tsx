@@ -2,17 +2,19 @@
 
 type Props = {
   selectedRoomId: string | null
-  reservedRoomIds: string[]
+  reservedRoomIds: string[]    // 完全に予約済み（時間帯指定時に競合）
+  partialRoomIds: string[]     // 部分的に予約あり（時間帯未指定時）
   onRoomClick: (roomId: string) => void
 }
 
 const RESERVABLE = ['101','102','103','104','105','106','107','108','109']
 
-export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, onRoomClick }: Props) {
+export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, partialRoomIds, onRoomClick }: Props) {
   function fill(id: string) {
     if (!RESERVABLE.includes(id)) return '#e5e7eb'
     if (id === selectedRoomId) return '#1e40af'
     if (reservedRoomIds.includes(id)) return '#fca5a5'
+    if (partialRoomIds.includes(id)) return '#fed7aa'
     return '#dbeafe'
   }
   function textColor(id: string) {
@@ -32,8 +34,7 @@ export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, onRoomCli
   return (
     <div className="w-full overflow-x-auto">
       <div className="text-xs font-bold text-gray-400 mb-1 px-1">1F</div>
-      <svg viewBox="0 0 700 310" className="w-full max-w-2xl border border-gray-200 rounded-lg bg-white">
-
+      <svg viewBox="0 0 700 295" className="w-full max-w-2xl border border-gray-200 rounded-lg bg-white">
         {/* 予約不可エリア */}
         <rect x="8" y="8" width="88" height="100" fill="#d1d5db" stroke="#374151" strokeWidth="1.5"/>
         <text x="52" y="60" textAnchor="middle" fontSize="8.5" fill="#374151" fontWeight="600">ビショップ室</text>
@@ -81,14 +82,14 @@ export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, onRoomCli
         <Room id="104" x={558} y={108} w={70} h={142} label="104"/>
 
         {/* 凡例 */}
-        <rect x="12" y="268" width="12" height="10" fill="#dbeafe" stroke="#374151" strokeWidth="0.5"/>
-        <text x="28" y="277" fontSize="8" fill="#374151">予約可能</text>
-        <rect x="85" y="268" width="12" height="10" fill="#fca5a5" stroke="#374151" strokeWidth="0.5"/>
-        <text x="101" y="277" fontSize="8" fill="#374151">予約済</text>
-        <rect x="148" y="268" width="12" height="10" fill="#1e40af" stroke="#374151" strokeWidth="0.5"/>
-        <text x="164" y="277" fontSize="8" fill="#374151">選択中</text>
-        <rect x="208" y="268" width="12" height="10" fill="#d1d5db" stroke="#374151" strokeWidth="0.5"/>
-        <text x="224" y="277" fontSize="8" fill="#374151">予約不可</text>
+        <rect x="8" y="258" width="10" height="10" fill="#dbeafe" stroke="#9ca3af" strokeWidth="0.5"/>
+        <text x="22" y="267" fontSize="9" fill="#374151">予約可能</text>
+        <rect x="80" y="258" width="10" height="10" fill="#fed7aa" stroke="#9ca3af" strokeWidth="0.5"/>
+        <text x="94" y="267" fontSize="9" fill="#374151">予約あり</text>
+        <rect x="158" y="258" width="10" height="10" fill="#fca5a5" stroke="#9ca3af" strokeWidth="0.5"/>
+        <text x="172" y="267" fontSize="9" fill="#374151">予約済（時間帯重複）</text>
+        <rect x="310" y="258" width="10" height="10" fill="#d1d5db" stroke="#9ca3af" strokeWidth="0.5"/>
+        <text x="324" y="267" fontSize="9" fill="#374151">予約不可</text>
       </svg>
     </div>
   )

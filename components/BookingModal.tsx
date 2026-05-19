@@ -12,15 +12,17 @@ type Props = {
   existingReservations: Reservation[]
   onClose: () => void
   onSuccess: () => void
+  initialStart?: string
+  initialEnd?: string
 }
 
 const SLOTS = generateTimeSlots()
 
 export default function BookingModal({
-  roomId, roomName, date, existingReservations, onClose, onSuccess
+  roomId, roomName, date, existingReservations, onClose, onSuccess, initialStart = '', initialEnd = ''
 }: Props) {
-  const [startTime, setStartTime] = useState('')
-  const [endTime, setEndTime] = useState('')
+  const [startTime, setStartTime] = useState(initialStart)
+  const [endTime, setEndTime] = useState(initialEnd)
   const [reserverName, setReserverName] = useState('')
   const [organization, setOrganization] = useState('')
   const [loading, setLoading] = useState(false)
