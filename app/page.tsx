@@ -90,7 +90,7 @@ export default function Home() {
             <Calendar className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-blue-800">日曜日のプログラム後、12:00 以降の予約システムです</p>
-              <p className="text-xs text-blue-500 mt-0.5">午前中の2時間プログラム（〜12:00）終了後の部屋をご予約ください</p>
+              <p className="text-xs text-blue-500 mt-0.5">集会後の時間以外の施設・部屋の予約は別途ビショップリックにご確認ください</p>
             </div>
           </div>
           {/* 日付選択 */}
