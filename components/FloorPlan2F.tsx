@@ -71,17 +71,18 @@ export default function FloorPlan2F({ selectedRoomId, reservedRoomIds, partialRo
         <text x="203" y="142" textAnchor="middle" fontSize="7.5" fill="#94a3b8" letterSpacing="3">廊 下</text>
 
         {/* ── Top row ── */}
-        <Room id="201" x={8} y={10} w={156} h={120} label="201" fontSize={20}/>
+        {/* 201: w=196, 階段: x=204 w=108, パーテーション1: x=312 w=86 → total=398 (= パーテーション2と同位置・同幅) */}
+        <Room id="201" x={8} y={10} w={196} h={120} label="201" fontSize={20}/>
 
         {/* 階段エリア */}
-        <rect x="164" y="10" width="96" height="120" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" rx="2"/>
-        <text x="212" y="30" textAnchor="middle" fontSize="8" fill="#94a3b8" fontWeight="500">階段</text>
-        <Fixed x={178} y={40} w={64} h={32} label="エレベーター" shade="#e2e8f0"/>
+        <rect x="204" y="10" width="108" height="120" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" rx="2"/>
+        <text x="258" y="30" textAnchor="middle" fontSize="8" fill="#94a3b8" fontWeight="500">階段</text>
+        <Fixed x={226} y={44} w={64} h={32} label="エレベーター" shade="#e2e8f0"/>
 
-        {/* パーテーション1 */}
-        <rect x="260" y="10" width="138" height="120" fill="#f0f9ff" stroke="#93c5fd" strokeWidth="1.2" strokeDasharray="6,3" rx="2"/>
-        <text x="329" y="74" textAnchor="middle" fontSize="10" fill="#93c5fd">パーテーション</text>
-        <text x="329" y="88" textAnchor="middle" fontSize="10" fill="#93c5fd">1</text>
+        {/* パーテーション1 (x=312, w=86 → パーテーション2と同幅・同位置) */}
+        <rect x="312" y="10" width="86" height="120" fill="#f0f9ff" stroke="#93c5fd" strokeWidth="1.2" strokeDasharray="6,3" rx="2"/>
+        <text x="355" y="68" textAnchor="middle" fontSize="10" fill="#93c5fd">パーテーション</text>
+        <text x="355" y="82" textAnchor="middle" fontSize="10" fill="#93c5fd">1</text>
 
         {/* ── Tall right: 礼拝堂 ── */}
         <Room id="chapel" x={398} y={10} w={384} h={268} label="礼拝堂" fontSize={24}/>

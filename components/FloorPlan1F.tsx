@@ -52,19 +52,19 @@ export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, partialRo
   }
 
   // ── Layout constants ──────────────────────────────
-  // Top section: y=10 → 120  (h=110)
-  // Corridor:    y=120 → 138 (h=18) ← 廊下
-  // Bottom section: y=138 → 308 (h=170)
-  // 103 tall room: spans top+corridor+bottom → y=10, h=298
+  // Top section:    y=10  → 120 (h=110)
+  // Corridor:       y=120 → 138 (h=18)
+  // Bottom section: y=138 → 248 (h=110) ← 上半分と同じ高さ
+  // 103 tall room:  y=10,  h=238 (spans all)
 
   return (
     <div className="w-full overflow-x-auto">
       <p className="text-[11px] font-semibold text-slate-400 mb-1.5 tracking-widest">1F</p>
-      <svg viewBox="0 0 790 330" className="w-full border border-slate-200 rounded-xl bg-white shadow-sm">
+      <svg viewBox="0 0 790 278" className="w-full border border-slate-200 rounded-xl bg-white shadow-sm">
 
         {/* ── Building outer outline ── */}
         <rect x="8" y="10" width="686" height="110" fill="none" stroke="#cbd5e1" strokeWidth="1" rx="2"/>
-        <rect x="8" y="138" width="686" height="170" fill="none" stroke="#cbd5e1" strokeWidth="1" rx="2"/>
+        <rect x="8" y="138" width="686" height="110" fill="none" stroke="#cbd5e1" strokeWidth="1" rx="2"/>
 
         {/* ── Corridor strip ── */}
         <rect x="8" y="120" width="686" height="18" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="1"/>
@@ -95,27 +95,27 @@ export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, partialRo
         <Room id="102" x={600} y={10} w={76} h={110} label="102" fontSize={15}/>
 
         {/* 103: tall, spans top+corridor+bottom */}
-        <Room id="103" x={676} y={10} w={70} h={298} label="103" fontSize={15}/>
+        <Room id="103" x={676} y={10} w={70} h={238} label="103" fontSize={15}/>
 
-        {/* ── Bottom row ── */}
-        <Fixed x={8}   y={138} w={96} h={170} label="神殿家族" sub="歴史センター" shade="#cbd5e1"/>
-        <Room id="108" x={104} y={138} w={76} h={170} label="108" fontSize={15}/>
-        <Room id="107" x={180} y={138} w={88} h={170} label="107" fontSize={15}/>
-        <Fixed x={268} y={138} w={108} h={170} label="男性" sub="お手洗い" shade="#cbd5e1"/>
-        <Room id="106" x={376} y={138} w={88} h={170} label="106" sub="バプテスマフォント" fontSize={12}/>
-        <Fixed x={464} y={138} w={60} h={170} label="女性" sub="お手洗い" shade="#cbd5e1"/>
-        <Room id="105" x={524} y={138} w={76} h={170} label="105" fontSize={15}/>
-        <Room id="104" x={600} y={138} w={76} h={170} label="104" fontSize={15}/>
+        {/* ── Bottom row (h=110, same as top) ── */}
+        <Fixed x={8}   y={138} w={96} h={110} label="神殿家族" sub="歴史センター" shade="#cbd5e1"/>
+        <Room id="108" x={104} y={138} w={76} h={110} label="108" fontSize={15}/>
+        <Room id="107" x={180} y={138} w={88} h={110} label="107" fontSize={15}/>
+        <Fixed x={268} y={138} w={108} h={110} label="男性" sub="お手洗い" shade="#cbd5e1"/>
+        <Room id="106" x={376} y={138} w={88} h={110} label="106" sub="バプテスマフォント" fontSize={12}/>
+        <Fixed x={464} y={138} w={60} h={110} label="女性" sub="お手洗い" shade="#cbd5e1"/>
+        <Room id="105" x={524} y={138} w={76} h={110} label="105" fontSize={15}/>
+        <Room id="104" x={600} y={138} w={76} h={110} label="104" fontSize={15}/>
 
         {/* ── Legend ── */}
-        <rect x="8"   y="316" width="9" height="9" fill="#dbeafe" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
-        <text x="21"  y="324" fontSize="8.5" fill="#475569">予約可能</text>
-        <rect x="78"  y="316" width="9" height="9" fill="#fed7aa" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
-        <text x="91"  y="324" fontSize="8.5" fill="#475569">予約あり</text>
-        <rect x="148" y="316" width="9" height="9" fill="#fca5a5" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
-        <text x="161" y="324" fontSize="8.5" fill="#475569">時間帯重複</text>
-        <rect x="232" y="316" width="9" height="9" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
-        <text x="245" y="324" fontSize="8.5" fill="#475569">予約不可</text>
+        <rect x="8"   y="260" width="9" height="9" fill="#dbeafe" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
+        <text x="21"  y="268" fontSize="8.5" fill="#475569">予約可能</text>
+        <rect x="78"  y="260" width="9" height="9" fill="#fed7aa" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
+        <text x="91"  y="268" fontSize="8.5" fill="#475569">予約あり</text>
+        <rect x="148" y="260" width="9" height="9" fill="#fca5a5" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
+        <text x="161" y="268" fontSize="8.5" fill="#475569">時間帯重複</text>
+        <rect x="232" y="260" width="9" height="9" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="0.5" rx="1"/>
+        <text x="245" y="268" fontSize="8.5" fill="#475569">予約不可</text>
       </svg>
     </div>
   )
