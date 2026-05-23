@@ -101,9 +101,9 @@ export default function FloorPlan1F({ selectedRoomId, reservedRoomIds, partialRo
         <Fixed x={8}   y={138} w={96} h={110} label="神殿家族" sub="歴史センター" shade="#cbd5e1"/>
         <Room id="108" x={104} y={138} w={76} h={110} label="108" fontSize={15}/>
         <Room id="107" x={180} y={138} w={88} h={110} label="107" fontSize={15}/>
-        <Fixed x={268} y={138} w={108} h={110} label="男性" sub="お手洗い" shade="#cbd5e1"/>
-        <Room id="106" x={376} y={138} w={88} h={110} label="106" sub="バプテスマフォント" fontSize={12}/>
-        <Fixed x={464} y={138} w={60} h={110} label="女性" sub="お手洗い" shade="#cbd5e1"/>
+        <Fixed x={268} y={138} w={84} h={110} label="男性" sub="お手洗い" shade="#cbd5e1"/>
+        <Room id="106" x={352} y={138} w={88} h={110} label="106" sub="バプテスマフォント" fontSize={12}/>
+        <Fixed x={440} y={138} w={84} h={110} label="女性" sub="お手洗い" shade="#cbd5e1"/>
         <Room id="105" x={524} y={138} w={76} h={110} label="105" fontSize={15}/>
         <Room id="104" x={600} y={138} w={76} h={110} label="104" fontSize={15}/>
 
