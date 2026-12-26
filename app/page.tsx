@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react'
 import { Calendar, ChevronDown } from 'lucide-react'
 import FloorPlan1F from '@/components/FloorPlan1F'
 import FloorPlan2F from '@/components/FloorPlan2F'
@@ -16,9 +16,15 @@ const ROOMS: Record<string, string> = {
   'kitchen': '台所（キッチン）', 'chapel': '礼拝堂',
 }
 
+const noopSubscribe = () => () => {}
+
 export default function Home() {
-  const sundays = getUpcomingSundays()
-  const [selectedDate, setSelectedDate] = useState(formatDate(sundays[0]))
+  // このページはビルド時に静的生成されるため、日付はブラウザ側でだけ計算する。
+  // サーバー側でも計算すると、HTML にビルド日の日付が残り、ハイドレーションエラーになる。
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
+  const sundays = isClient ? getUpcomingSundays() : []
+  const [pickedDate, setPickedDate] = useState<string | null>(null)
+  const selectedDate = pickedDate ?? (sundays.length > 0 ? formatDate(sundays[0]) : '')
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [loadingReservations, setLoadingReservations] = useState(false)
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null)
@@ -37,6 +43,7 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
+    if (!selectedDate) return
     fetchReservations(selectedDate)
   }, [selectedDate, fetchReservations])
 
@@ -99,9 +106,10 @@ export default function Home() {
             <div className="relative">
               <select
                 value={selectedDate}
-                onChange={e => setSelectedDate(e.target.value)}
+                onChange={e => setPickedDate(e.target.value)}
                 className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 pr-10 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
+                {sundays.length === 0 && <option value="">読み込み中...</option>}
                 {sundays.map(d => {
                   const str = formatDate(d)
                   return <option key={str} value={str}>{formatDateJa(str)}</option>
