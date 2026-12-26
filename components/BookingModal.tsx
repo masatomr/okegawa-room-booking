@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { Reservation } from '@/types'
 import { generateTimeSlots, timeToMinutes, formatDateJa } from '@/lib/utils'
@@ -27,6 +27,29 @@ export default function BookingModal({
   const [organization, setOrganization] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [offsetY, setOffsetY] = useState<number | null>(null)
+
+  // Googleサイトの縦に長い iframe 内では、枠の中央が画面の外になることがある。
+  // 枠のうち実際に見えている範囲を測り、その中央までカードをずらす。
+  // 直接開いたときは全体が見えているので、ずれは 0 になる。
+  useEffect(() => {
+    const overlay = overlayRef.current
+    const card = cardRef.current
+    if (!overlay || !card) return
+    const observer = new IntersectionObserver(([entry]) => {
+      observer.disconnect()
+      const visible = entry.intersectionRect
+      const full = entry.boundingClientRect
+      if (visible.height === 0) { setOffsetY(0); return }
+      const shift = (visible.top + visible.height / 2) - (full.top + full.height / 2)
+      const limit = Math.max(0, (full.height - card.offsetHeight) / 2 - 16)
+      setOffsetY(Math.min(limit, Math.max(-limit, shift)))
+    })
+    observer.observe(overlay)
+    return () => observer.disconnect()
+  }, [])
 
   // startTimeが変わったらendTimeをリセット
   useEffect(() => {
@@ -93,8 +116,12 @@ export default function BookingModal({
   const endSlots = availableEndSlots()
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+    <div ref={overlayRef} className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div
+        ref={cardRef}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-md"
+        style={offsetY === null ? { visibility: 'hidden' } : { transform: `translateY(${offsetY}px)` }}
+      >
         <div className="flex items-center justify-between p-5 border-b">
           <div>
             <h2 className="text-lg font-bold text-gray-900">部屋予約</h2>
