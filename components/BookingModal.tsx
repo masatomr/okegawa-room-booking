@@ -98,7 +98,7 @@ export default function BookingModal({
         <div className="flex items-center justify-between p-5 border-b">
           <div>
             <h2 className="text-lg font-bold text-gray-900">部屋予約</h2>
-            <p className="text-sm text-gray-500">{roomName} ／ {formatDateJa(date)}</p>
+            <p className="text-sm font-medium text-gray-700">{roomName} ／ {formatDateJa(date)}</p>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X size={22}/>
@@ -121,11 +121,11 @@ export default function BookingModal({
           {/* 時間選択 */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">開始時刻</label>
+              <label className="block text-xs font-bold text-gray-900 mb-1">開始時刻</label>
               <select
                 value={startTime}
                 onChange={e => setStartTime(e.target.value)}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">選択</option>
                 {SLOTS.filter(s => s !== '17:00').map(slot => (
@@ -136,12 +136,12 @@ export default function BookingModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">終了時刻</label>
+              <label className="block text-xs font-bold text-gray-900 mb-1">終了時刻</label>
               <select
                 value={endTime}
                 onChange={e => setEndTime(e.target.value)}
                 disabled={!startTime}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+                className="w-full border rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
               >
                 <option value="">選択</option>
                 {endSlots.map(slot => (
@@ -158,24 +158,24 @@ export default function BookingModal({
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">予約者名 <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-bold text-gray-900 mb-1">予約者名 <span className="text-red-500">*</span></label>
             <input
               type="text"
               value={reserverName}
               onChange={e => setReserverName(e.target.value)}
               placeholder="例：山田 太郎"
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">使用目的・組織名 <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-bold text-gray-900 mb-1">使用目的・組織名 <span className="text-red-500">*</span></label>
             <input
               type="text"
               value={organization}
               onChange={e => setOrganization(e.target.value)}
               placeholder="例：青少年年会、家族会など"
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 

@@ -23,7 +23,7 @@ export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState('')
   const [deleteId, setDeleteId] = useState<string | null>(null)
 
-  const sundays = getUpcomingSundays(4)
+  const sundays = getUpcomingSundays()
 
   const fetchReservations = useCallback(async (pw: string, date?: string) => {
     setLoading(true)
@@ -153,14 +153,14 @@ export default function AdminPage() {
                       <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">
                         {ROOMS[r.room_id] ?? r.room_id}
                       </span>
-                      <span className="text-xs text-gray-500">{formatDateJa(r.date)}</span>
-                      <span className="text-xs font-medium text-gray-700">
+                      <span className="text-xs font-medium text-gray-900">{formatDateJa(r.date)}</span>
+                      <span className="text-xs font-semibold text-gray-900">
                         {r.start_time.slice(0,5)}〜{r.end_time.slice(0,5)}
                       </span>
                     </div>
-                    <div className="mt-1 flex gap-2 text-xs text-gray-600">
-                      <span>{r.organization}</span>
-                      <span className="text-gray-400">／ {r.reserver_name}</span>
+                    <div className="mt-1 flex gap-2 text-xs text-gray-900">
+                      <span className="font-medium">{r.organization}</span>
+                      <span className="font-medium">／ {r.reserver_name}</span>
                     </div>
                   </div>
                   <button

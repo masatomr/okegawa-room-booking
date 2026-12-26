@@ -1,11 +1,12 @@
-import { format, addWeeks, nextSunday, isSunday, startOfDay } from 'date-fns'
+import { format, addWeeks, addMonths, nextSunday, isSunday, startOfDay } from 'date-fns'
 import { ja } from 'date-fns/locale'
 
-export function getUpcomingSundays(weeks = 4): Date[] {
+export function getUpcomingSundays(monthsAhead = 2): Date[] {
   const today = startOfDay(new Date())
+  const endDate = addMonths(today, monthsAhead)
   const sundays: Date[] = []
   let current = isSunday(today) ? today : nextSunday(today)
-  for (let i = 0; i < weeks; i++) {
+  while (current <= endDate) {
     sundays.push(current)
     current = addWeeks(current, 1)
   }
@@ -23,7 +24,7 @@ export function formatDateJa(date: Date | string): string {
 
 export function generateTimeSlots(): string[] {
   const slots: string[] = []
-  for (let h = 9; h <= 16; h++) {
+  for (let h = 12; h <= 16; h++) {
     slots.push(`${String(h).padStart(2, '0')}:00`)
     if (h < 16) slots.push(`${String(h).padStart(2, '0')}:30`)
   }

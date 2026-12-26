@@ -17,7 +17,7 @@ const ROOMS: Record<string, string> = {
 }
 
 export default function Home() {
-  const sundays = getUpcomingSundays(4)
+  const sundays = getUpcomingSundays()
   const [selectedDate, setSelectedDate] = useState(formatDate(sundays[0]))
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [loadingReservations, setLoadingReservations] = useState(false)
@@ -90,12 +90,12 @@ export default function Home() {
             <Calendar className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-blue-800">日曜日のプログラム後、12:00 以降の予約システムです</p>
-              <p className="text-xs text-blue-500 mt-0.5">集会後の時間以外の施設・部屋の予約は別途ビショップリックにご確認ください</p>
+              <p className="text-xs text-blue-500 mt-0.5">集会後の時間以外の施設・部屋の予約は幹部書記にご確認ください</p>
             </div>
           </div>
           {/* 日付選択 */}
           <div className="px-5 py-4">
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">日曜日を選択</label>
+            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">日付を選択</label>
             <div className="relative">
               <select
                 value={selectedDate}
@@ -154,11 +154,11 @@ export default function Home() {
                     <span className="shrink-0 bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-1 rounded-lg whitespace-nowrap">
                       {ROOMS[r.room_id] ?? r.room_id}
                     </span>
-                    <span className="shrink-0 text-xs font-medium text-slate-500 tabular-nums">
+                    <span className="shrink-0 text-xs font-semibold text-slate-900 tabular-nums">
                       {r.start_time.slice(0,5)}–{r.end_time.slice(0,5)}
                     </span>
-                    <span className="text-sm text-slate-700 truncate">{r.organization}</span>
-                    <span className="text-xs text-slate-400 truncate ml-auto">{r.reserver_name}</span>
+                    <span className="text-sm font-medium text-slate-900 truncate">{r.organization}</span>
+                    <span className="text-xs font-medium text-slate-900 truncate ml-auto">{r.reserver_name}</span>
                   </div>
                 ))}
             </div>
